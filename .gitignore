@@ -1,0 +1,15 @@
+*
+!.gitignore
+!.gitattributes
+!.nojekyll
+!index.html
+!README.md
+!README.zh-CN.md
+!assets/
+!assets/*.webp
+!assets/*.png
+!screenshots/
+!screenshots/*.png
+!ui/
+!ui/*.js
+!ui/*.css

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="A painted, interactive Clash dashboard with a moonlit lake, a sleeping cat and sample traffic.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#101831">
+<title>Clash · Starry Night</title>
+<link rel="icon" type="image/png" href="assets/starry-cat.png">
+<link rel="stylesheet" href="ui/panel.css">
+</head>
+<body class="demo">
+<div id="viewport">
+<div id="stage">
+  <div id="space">
+    <div class="layer" id="shadow" aria-hidden="true"></div>
+    <div class="layer paint" id="picture" aria-hidden="true">
+      <img id="sky" src="assets/sky.webp" draggable="false" alt="">
+      <img id="fine" src="assets/fine.webp" hidden alt=""><canvas id="oil"></canvas>
+      <div id="moonlight"></div>
+    </div>
+    <div id="breeze" class="layer" aria-hidden="true"><img id="wind" src="assets/wind.webp" draggable="false" alt=""><canvas id="silk"></canvas></div>
+    <button id="moon" class="layer" aria-label="Launch shooting stars" title="Make a wish"></button>
+    <button id="kitten" class="layer" aria-label="Light up the cloud" title="Wake the stars">
+      <img id="sitting" src="assets/cat.webp" draggable="false" alt=""><canvas id="cloudPaint" aria-hidden="true"></canvas><canvas id="dream" width="570" height="390" aria-hidden="true"></canvas>
+    </button>
+    <canvas id="stardust" class="layer" width="1620" height="950" aria-hidden="true"></canvas>
+    <main id="panel" class="layer">
+      <header id="titlebar" aria-label="Clash">
+
+        <button type="button" id="status" role="switch" aria-label="System proxy" aria-checked="false" disabled>
+          <i aria-hidden="true"><span data-icon="moon"></span></i><span id="state">Connecting</span>
+        </button>
+        <nav aria-label="Window controls">
+          <button type="button" class="iconBtn" id="gear" aria-expanded="false" aria-controls="settings" title="Settings" aria-label="Settings" data-icon="gear"></button>
+          <button class="iconBtn" id="pin" title="Pin panel in preview" aria-label="Pin panel in preview" aria-pressed="false" data-icon="pin"></button>
+          <button class="iconBtn" id="minimize" title="Minimize" aria-label="Minimize" data-icon="minus"></button>
+          <button class="iconBtn" id="quit" title="Close panel" aria-label="Close panel" data-icon="close"></button>
+        </nav>
+      </header>
+      <section id="home">
+        <button id="node" disabled>
+          <span class="identity"><span class="nodeName" id="nodeName">Starry Night</span><span class="nodeSub" id="nodeSub">Loading sample data</span></span>
+          <span id="delay"></span>
+          <span data-icon="right" id="go"></span>
+        </button>
+        <div id="modes" role="group" aria-label="Proxy mode">
+          <button data-mode="rule"><span data-icon="rule"></span><span class="modeText">Rule</span></button>
+          <button data-mode="global"><span data-icon="world"></span><span class="modeText">Global</span></button>
+          <button data-mode="direct"><span data-icon="direct"></span><span class="modeText">Direct</span></button>
+        </div>
+        <div id="stats">
+          <div><span class="label"><span data-icon="down"></span>Download</span><span class="num" id="download">—</span><span id="du" class="unit"></span></div>
+          <div><span class="label"><span data-icon="up"></span>Upload</span><span class="num" id="upload">—</span><span id="uu" class="unit"></span></div>
+          <div><span class="label"><span data-icon="activity"></span>Connections</span><span class="num" id="connections">—</span></div>
+        </div>
+        <canvas id="graph" width="2016" height="200" aria-label="Download and upload speeds over the last minute"></canvas>
+      </section>
+      <section id="picker" hidden>
+        <div class="toolrow">
+          <button id="back" class="iconBtn" data-icon="left" title="Back" aria-label="Back"></button>
+          <select id="groups" aria-label="Select a proxy group"></select>
+          <label class="search"><span data-icon="search"></span><input type="search" id="query" placeholder="Search proxies" aria-label="Search proxies" maxlength="100" autocomplete="off" spellcheck="false"></label>
+          <button id="sort" class="iconBtn" data-icon="sort" title="Sort by latency" aria-label="Sort by latency" aria-pressed="false"></button>
+        </div>
+        <div id="results" tabindex="-1"></div>
+      </section>
+      <section id="settings" hidden aria-label="Settings">
+        <div class="toolrow">
+          <button id="backSettings" class="iconBtn" data-icon="left" title="Back to panel" aria-label="Back to panel"></button>
+          <h2>Settings</h2>
+          <span id="clientVersion"></span>
+        </div>
+        <div id="sections">
+          <button data-section="general"><span data-icon="sliders"></span>General</button>
+          <button data-section="settings" title="View sample settings"><span data-icon="gear"></span>Clash Settings</button>
+          <button data-section="proxies"><span data-icon="world"></span>Proxies</button>
+          <button data-section="profiles"><span data-icon="folder"></span>Profiles</button>
+          <button data-section="connections"><span data-icon="activity"></span>Connections</button>
+          <button data-section="logs"><span data-icon="logs"></span>Logs</button>
+          <button id="fx"><span data-icon="cube"></span>Appearance</button>
+          <button data-section="feedback"><span data-icon="mail"></span>Feedback</button>
+        </div>
+      </section>
+      <section id="appearance" hidden aria-label="Appearance">
+        <div class="toolrow"><button id="backFx" class="iconBtn" data-icon="left" title="Back" aria-label="Back"></button><h2>Appearance</h2></div>
+        <div class="setting"><label for="strength">Parallax</label><input id="strength" type="range" min="0" max="150" step="5"><output id="level" for="strength"></output></div>
+        <div class="setting"><label for="paint">Brush texture</label><input id="paint" type="range" min="0" max="100" step="5"><output id="pigment" for="paint"></output></div>
+        <div class="setting"><label for="waves">Wind and ripples</label><button id="waves" class="toggle" aria-label="Wind and ripples" role="switch"></button></div>
+        <div class="setting"><label for="stars">Stars and meteors</label><button id="stars" class="toggle" aria-label="Stars and meteors" role="switch"></button></div>
+        <div class="setting"><label for="still">Still image</label><button id="still" class="toggle" aria-label="Still image" role="switch"></button></div>
+        <div id="version"></div>
+      </section>
+      <div id="toast" role="status" hidden></div>
+    </main>
+  </div>
+</div>
+</div>
+<button type="button" id="restore" hidden>Restore Clash</button>
+<div id="notice">Interactive preview · Sample data</div>
+<script src="ui/yarn.js"></script>
+<script src="ui/constellation.js"></script>
+<script src="ui/dream.js"></script>
+<script src="ui/motion.js"></script>
+<script src="ui/panel.js"></script>
+</body>
+</html>
